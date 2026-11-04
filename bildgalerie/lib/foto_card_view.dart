@@ -22,21 +22,23 @@ class FotoCardView extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Image.asset(widget.image['image']!),
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(
-                        widget.image['title']!,
-                        style: const TextStyle(
-                          fontFamily: 'Tangerine',
-                          fontSize: 36,
+                SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(widget.image['image']!),
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          widget.image['title']!,
+                          style: const TextStyle(
+                            fontFamily: 'Tangerine',
+                            fontSize: 36,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 Positioned(
                   top: 8,
