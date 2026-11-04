@@ -1,9 +1,18 @@
+import 'package:bildgalerie/foto_card_view.dart';
 import 'package:flutter/material.dart';
 
-class FotoCard extends StatelessWidget {
+class FotoCard extends StatefulWidget {
   const new({super.key, required this.image});
 
   final Map<String, String> image;
+
+  @override
+  State<FotoCard> createState() => _FotoCardState();
+}
+
+class _FotoCardState extends State<FotoCard> {
+  bool gross = false;
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -13,7 +22,10 @@ class FotoCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(image['image']!, fit: BoxFit.cover),
+          Hero(
+            tag: widget.image['image']!,
+            child: Image.asset(widget.image['image']!, fit: BoxFit.cover),
+          ),
           Positioned(
             left: 0,
             right: 0,
@@ -22,7 +34,7 @@ class FotoCard extends StatelessWidget {
               color: Colors.black54,
               padding: const EdgeInsets.all(8),
               child: Text(
-                image['title']!,
+                widget.image['title']!,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white,
@@ -31,6 +43,10 @@ class FotoCard extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+          Material(
+            color: Colors.transparent,
+            child: FotoCardView(widget: widget),
           ),
         ],
       ),
