@@ -1,29 +1,39 @@
 import 'package:flutter/material.dart';
 
 class FotoCard extends StatelessWidget {
-  const new({
-    super.key,
-    required this.image,
-  });
+  const new({super.key, required this.image});
 
-  final String image;
-
+  final Map<String, String> image;
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Card(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.amber, width: 1.0, style: BorderStyle.solid, strokeAlign: BorderSide.strokeAlignInside),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.7),
-            blurRadius: 8,
-            offset: const Offset(0, 4)
-          )
-        ]
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(image['image']!, fit: BoxFit.cover),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              color: Colors.black54,
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                image['title']!,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontFamily: 'Tangerine',
+                  fontSize: 28,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
-      child: Image.asset(image, width: 300)
     );
   }
 }
