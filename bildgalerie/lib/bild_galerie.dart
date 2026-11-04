@@ -74,7 +74,7 @@ class _BildGalerieState extends State<BildGalerie> {
               }),
             ),
             Text(
-              isCardView ? 'mit der beim Klick erscheinenden Überschrift' : 'mit großer Bildansicht beim Klick.'
+              isCardView ? 'mit der beim Klick erscheinenden Bildname' : 'mit großer Bildansicht beim Klick.'
             ),
             Expanded(
               child: GridView.count(
